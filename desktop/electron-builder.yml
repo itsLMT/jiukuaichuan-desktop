@@ -1,0 +1,49 @@
+appId: tech.jiujiu.jiukuaichuan
+productName: 啾快传
+copyright: Copyright © 2026 广西啾啾科技团队
+electronVersion: 33.3.1
+electronDist: E:\deepseek工作区\code\jiulink-desktop\node_modules\electron\dist
+asar: true
+compression: maximum
+npmRebuild: false
+nodeGypRebuild: false
+buildDependenciesFromSource: false
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - main.js
+  - package.json
+
+extraResources:
+  - from: backend
+    to: backend
+  - from: assets/icon.ico
+    to: assets/icon.ico
+  - from: assets/icon.png
+    to: assets/icon.png
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: assets/icon.ico
+  executableName: 啾快传
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 啾快传
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  installerIcon: assets/icon.ico
+  uninstallerIcon: assets/icon.ico
+  installerHeaderIcon: assets/icon.ico
+  artifactName: 啾快传-Setup-${version}.${ext}

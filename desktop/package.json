@@ -1,0 +1,10 @@
+{
+  "name": "jiukuaichuan-desktop",
+  "productName": "啾快传",
+  "version": "1.0.3",
+  "private": true,
+  "description": "啾快传 · 局域网不限速快传 Windows 桌面端",
+  "author": "广西啾啾科技团队 <hi@jiujiu.tech>",
+  "license": "MIT",
+  "main": "main.js"
+}
