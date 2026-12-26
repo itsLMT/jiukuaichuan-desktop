@@ -78,6 +78,64 @@ const basic = await evaluate(`(() => ({
   losslessCopy: document.querySelector('.send-panel .panel-sub').textContent,
   viewport: window.innerWidth + 'x' + window.innerHeight
 }))()`);
+// 联系作者：点击按钮打开微信二维码弹窗，确认原图加载完整并截图
+const contactShot = path.join(PROJECT, 'screenshots', 'contact-author-modal.png');
+await evaluate(`document.querySelector('#contactOpen').click(); true`);
+let contact = null;
+for (let i = 0; i < 30; i++) {
+  contact = await evaluate(`(() => { const img = document.querySelector('#contactImg'); return {
+    modalShown: document.querySelector('#contactModal').classList.contains('show'),
+    title: (document.querySelector('#contactTitle') || {}).textContent || '',
+    imgSrc: img ? img.getAttribute('src') : '',
+    complete: !!img && img.complete,
+    naturalWidth: img ? img.naturalWidth : 0, naturalHeight: img ? img.naturalHeight : 0
+  }; })()`);
+  if (contact.complete && contact.naturalWidth > 0) break;
+  await sleep(100);
+}
+await sleep(250);
+const contactPng = await send('Page.captureScreenshot', { format: 'png' }, 20000);
+fs.writeFileSync(contactShot, Buffer.from(contactPng.data, 'base64'));
+await evaluate(`document.querySelector('#contactClose').click(); true`);
+contact.passed = contact.modalShown && contact.title === '联系作者' && contact.complete && contact.naturalWidth === 888 && contact.naturalHeight === 1128 && contact.imgSrc.includes('contact-author.jpg');
+contact.closedAfterClick = await evaluate(`!document.querySelector('#contactModal').classList.contains('show')`);
+// 设置弹窗：浅色 / 深色主题切换、开发者信息、设置内联系作者
+await evaluate(`document.querySelector('#settingsOpen').click(); true`);
+const settingsInfo = await evaluate(`(() => {
+  const m = document.querySelector('#settingsModal');
+  const opts = [...m.querySelectorAll('.theme-option')].map(b => ({ key: b.getAttribute('data-theme-choice'), text: b.textContent.replace(/\\s+/g, ' ').trim(), on: b.classList.contains('is-on'), checked: b.getAttribute('aria-checked') }));
+  return { shown: m.classList.contains('show'), title: m.querySelector('#settingsTitle').textContent, opts, developer: m.querySelector('.settings-dev').textContent.replace(/\\s+/g, ' ').trim(), contactButton: !!m.querySelector('#settingsContact'), theme: document.documentElement.dataset.theme, bg: getComputedStyle(document.body).backgroundColor };
+})()`);
+await evaluate(`document.querySelector('[data-theme-choice="dark"]').click(); true`);
+await sleep(350);
+const darkState = await evaluate(`(() => ({ theme: document.documentElement.dataset.theme, stored: localStorage.getItem('jiufast.theme'), bg: getComputedStyle(document.body).backgroundColor, modalBg: getComputedStyle(document.querySelector('#settingsModal .modal')).backgroundColor, opts: [...document.querySelectorAll('.theme-option')].map(b => ({ key: b.getAttribute('data-theme-choice'), on: b.classList.contains('is-on') })) }))()`);
+const darkSettingsPng = await send('Page.captureScreenshot', { format: 'png' }, 20000);
+fs.writeFileSync(path.join(PROJECT, 'screenshots', 'settings-dark.png'), Buffer.from(darkSettingsPng.data, 'base64'));
+// 设置内「联系作者」→ 联系弹窗
+await evaluate(`document.querySelector('#settingsContact').click(); true`);
+await sleep(250);
+const settingsContact = await evaluate(`(() => { const c = document.querySelector('#contactModal'); const im = document.querySelector('#contactImg'); return { contactShown: c.classList.contains('show'), settingsClosed: !document.querySelector('#settingsModal').classList.contains('show'), imgLoaded: im.complete && im.naturalWidth === 888 }; })()`);
+await evaluate(`document.querySelector('#contactClose').click(); true`);
+await sleep(200);
+await evaluate(`document.querySelector('#settingsOpen').click(); true`);
+await sleep(180);
+await evaluate(`document.querySelector('[data-theme-choice="light"]').click(); true`);
+await sleep(300);
+const lightRestored = await evaluate(`(() => ({ theme: document.documentElement.dataset.theme, stored: localStorage.getItem('jiufast.theme'), bg: getComputedStyle(document.body).backgroundColor }))()`);
+await evaluate(`document.querySelector('#settingsClose').click(); true`);
+await sleep(250);
+const darkPreview = await (async () => {
+  // 重新切到深色截取主界面，再恢复浅色，验证两套主题下界面均可用
+  await evaluate(`document.querySelector('#settingsOpen').click(); document.querySelector('[data-theme-choice="dark"]').click(); document.querySelector('#settingsClose').click(); true`);
+  await sleep(350);
+  const png = await send('Page.captureScreenshot', { format: 'png' }, 20000);
+  fs.writeFileSync(path.join(PROJECT, 'screenshots', 'desktop-electron-dark.png'), Buffer.from(png.data, 'base64'));
+  const s = await evaluate(`(() => ({ theme: document.documentElement.dataset.theme, bg: getComputedStyle(document.body).backgroundColor, panelBg: getComputedStyle(document.querySelector('.panel')).backgroundColor }))()`);
+  await evaluate(`document.querySelector('#settingsOpen').click(); document.querySelector('[data-theme-choice="light"]').click(); document.querySelector('#settingsClose').click(); true`);
+  await sleep(250);
+  return s;
+})();
+const settings = { info: settingsInfo, darkState, settingsContact, lightRestored, darkPreview, passed: settingsInfo.shown && settingsInfo.title === '设置' && settingsInfo.opts.length === 2 && settingsInfo.opts.some(o => o.text.includes('浅色')) && settingsInfo.opts.some(o => o.text.includes('深色')) && settingsInfo.developer.includes('广西啾啾科技团队') && settingsInfo.contactButton && darkState.theme === 'dark' && darkState.stored === 'dark' && darkState.bg === 'rgb(10, 15, 28)' && darkState.opts.some(o => o.key === 'dark' && o.on) && settingsContact.contactShown && settingsContact.settingsClosed && settingsContact.imgLoaded && lightRestored.theme === 'light' && lightRestored.stored === 'light' && lightRestored.bg === 'rgb(241, 245, 251)' && darkPreview.theme === 'dark' };
 // 连续 5 次点击打开二维码，记录同步 DOM 耗时与首帧耗时
 const runs = [];
 for (let i = 0; i < 5; i++) {
@@ -131,7 +189,7 @@ try {
   autoClose = { tested: true, lan, phoneLocal: reg.local, opened, after, passed: opened.shown && opened.hasSvg && !after.shown && after.toasts.includes('二维码已自动关闭') };
 } catch (e) { autoClose = { tested: true, error: String(e && e.message || e), passed: false }; }
 const summary = {
-  basic, runs, stillCorrect, errors,
+  basic, contact, settings, runs, stillCorrect, errors,
   qrOpen: {
     domMsMax: Math.max(...runs.map((r) => r.domMs)),
     firstFrameMsAvg: +(runs.reduce((a, r) => a + r.firstFrameMs, 0) / runs.length).toFixed(2),
@@ -145,4 +203,4 @@ const summary = {
 };
 console.log(JSON.stringify(summary, null, 1));
 ws.close();
-process.exit(errors.length || !autoClose.passed ? 2 : 0);
+process.exit(errors.length || !autoClose.passed || !contact.passed || !contact.closedAfterClick || !settings.passed ? 2 : 0);

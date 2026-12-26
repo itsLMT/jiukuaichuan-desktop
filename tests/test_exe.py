@@ -41,7 +41,7 @@ def main():
     base = f"http://127.0.0.1:{port}"
     try:
         r = subprocess.run([exe, "--version"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
-        assert r.returncode == 0 and "JiuFast 1.0.3" in r.stdout, (r.returncode, r.stdout, r.stderr)
+        assert r.returncode == 0 and "JiuFast 1.0.4" in r.stdout, (r.returncode, r.stdout, r.stderr)
 
         info = None
         deadline = time.time() + 25
@@ -56,7 +56,7 @@ def main():
                 time.sleep(0.2)
         assert info, "exe 服务未启动：\n" + "".join(lines)
         print("exe info:", {k: info[k] for k in ("name", "version", "hostId", "pinRequired", "inbox")})
-        assert info["name"] == "JiuFast" and info["version"] == "1.0.3"
+        assert info["name"] == "JiuFast" and info["version"] == "1.0.4"
         expected_inbox = os.path.join(os.path.abspath(work), "received")
         assert os.path.normcase(os.path.abspath(info["inbox"])) == os.path.normcase(expected_inbox), (info["inbox"], expected_inbox)
         print("默认收件目录随 exe 所在位置 OK:", expected_inbox)

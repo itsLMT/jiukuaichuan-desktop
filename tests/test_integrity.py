@@ -17,7 +17,10 @@ def main():
     srv = Server(inbox)
     base = srv.base
     try:
-        assert srv.info["version"] == "1.0.3", srv.info
+        assert srv.info["version"] == "1.0.4", srv.info
+        contact = requests.get(base + "/contact-author.jpg", timeout=10)
+        assert contact.status_code == 200 and contact.headers.get("Content-Type") == "image/jpeg", contact.headers
+        assert sha256_bytes(contact.content) == "c146a36daedbaf68ec457a919f19bb3a81b6332fe556a47c4e8b78f6419bd2d9", "联系作者二维码资源哈希不一致"
         host = requests.post(base + "/api/hello", data=None, json={"id": "dhost_integrity01", "name": "校验电脑", "kind": "desktop"}, timeout=10).json()
         assert host["ok"] and host["id"] == "dhost_integrity01"
         device0 = next(d for d in host["devices"] if d["id"] == host["id"])

@@ -23,14 +23,14 @@
 
 ## 安装（Windows 独立桌面软件）
 
-运行 **`啾快传-Setup-1.0.3.exe`**，按向导点击「下一步」即可。当前用户安装，**无需管理员权限**。
+运行 **`啾快传-Setup-1.0.4.exe`**，按向导点击「下一步」即可。当前用户安装，**无需管理员权限**。
 
 - **独立桌面软件（Electron 33）**：拥有自己的应用窗口、任务栏图标和右上角窗口按钮；没有浏览器地址栏 / 标签页，也没有黑色控制台窗口。关闭应用窗口会自动停止内置服务。
-- 默认安装到 `%LOCALAPPDATA%\Programs\jiukuaichuan-desktop`，自动创建桌面「啾快传」和开始菜单「啾快传」；在「设置 → 应用」中登记为「啾快传 1.0.3」，发布者「广西啾啾科技团队」。
+- 默认安装到 `%LOCALAPPDATA%\Programs\jiukuaichuan-desktop`，自动创建桌面「啾快传」和开始菜单「啾快传」；在「设置 → 应用」中登记为「啾快传 1.0.4」，发布者「广西啾啾科技团队」。
 - 安装程序、桌面 / 开始菜单 / 任务栏图标、窗口标题栏、安装向导与应用内左上角统一使用新版橙红渐变「⇄ 双向快传箭头 + 三声啾鸣」图标。
 - 内置后端为 PyInstaller onedir 目录模式，免自解压、启动更快；主进程以无窗口方式拉起，关闭独立软件时按进程树结束，不留后台。
 - 手机、平板仍然是浏览器扫码即用，安卓和 iPhone 无需安装 App；手机端界面与电脑端实时互通。
-- 卸载：Windows「设置 → 应用 → 已安装的应用」→「啾快传 1.0.3」→ 卸载。卸载移除程序与快捷方式，**保留「文档\啾快传收件箱」里已收到的文件**。
+- 卸载：Windows「设置 → 应用 → 已安装的应用」→「啾快传 1.0.4」→ 卸载。卸载移除程序与快捷方式，**保留「文档\啾快传收件箱」里已收到的文件**。
 - 从 1.0.1 或更早版本升级：直接运行新版安装包；若「设置 → 应用」里仍留有旧的「啾快传 1.0.1」卸载项，选中旧条目卸载即可，新版桌面快捷方式指向独立桌面软件。
 
 ![啾系列图标对照：啾链接、啾录屏、啾快传](screenshots/icon-family.png)
@@ -54,6 +54,8 @@
 ## 它能做什么
 
 - **手机 ↔ 电脑、手机 ↔ 手机、电脑 ↔ 电脑**：Android / iPhone / iPad / Windows / macOS / Linux 浏览器全互通。
+- **浅色 / 深色主题**：点右上角「设置」（或页脚「外观设置」）→ 界面外观，可选浅色 / 深色，立即生效并保存在本机，下次打开继续沿用；设置中还展示开发者「广西啾啾科技团队」并提供「联系作者」入口。
+- **联系作者**：点击右上角或页脚的「联系作者」，弹出作者微信二维码原图，微信扫码即可添加开发者。
 - **原文件无损 · 端到端 SHA-256 校验**：图片、视频和任意文件都按原始字节流直传，不压缩、不转码、不重新编码、不裁剪尺寸；小文件整文件 SHA-256，大文件逐片 SHA-256 + 完成后整文件指纹。发送端指纹与服务端收到的字节不符时拒收该片/该文件并自动重传；收件箱显示「SHA-256 无损校验」标签（悬停看完整指纹），下载响应带 `X-Content-SHA256` 与 `X-Transfer-Encoding: identity` 供复核。
 - **不限速、不限大小、不限数量**：没有人工限速；单个文件最大 4 TiB；文件不经过外网或云端；收文件时边收边写硬盘。
 - **大文件分片并发**：≥ 12 MB 的文件自动切成 8 MB 分片，4 路并发同时上传，实时显示速度与进度；失败分片自动重试并按片校验完整性。
@@ -178,9 +180,9 @@ python3 jiufast.py --open            # 或：chmod +x start.sh && ./start.sh
 | `tests/test_integrity.py` | 图片直传原字节 + `X-File-SHA256` + `X-Content-SHA256`；0 字节；错误指纹 422 `HASH_MISMATCH` 拒收且不落盘；大文件逐片 SHA-256 + 整文件指纹；错误分片 422 `PART_HASH_MISMATCH` → `UPLOAD_INCOMPLETE` → 重传正确分片 → 校验完成；历史重启保留指纹与校验标记 | 全部通过 |
 | `tests/qr_unit.mjs` + `tests/test_qr.py` | 真实页面代码生成二维码，OpenCV 解码，覆盖版本 1–10 共 31 组（含纠错、掩码），超长内容报错 | 31/31 解码一致 |
 | `tests/e2e.mjs`（最终成品 `啾快传.exe`，含普通与口令两套完整流程） | Edge 真实浏览器：电脑页面 + 390×844 iPhone UA 模拟手机（经局域网 IP，无 WebCrypto 时走纯 JS SHA-256 回退，已与 Node crypto 比对空串/abc/55/56/63/64/65/1 MiB 等边界）；`#mediaInput` 一次多选 2 张 PNG + 1 段真实 MP4，`#fileInput` 再选 2 个文件共 5 项；发送完成后全部显示「SHA-256 无损校验通过」，电脑收件箱全部显示「SHA-256 无损校验」；160 MB 大文件分片上传、落盘逐文件 SHA-256 与源一致；电脑→手机 30 MB 下载 SHA-256 一致、inline 预览响应；二维码解码、口令流程、最终截图 | 全部通过，页面无 JS 异常/控制台错误 |
-| `tests/test_exe.py` | 便携版 exe：版本信息（啾快传 / 广西啾啾科技团队 / 1.0.3）、嵌入页面、默认收件目录位于 exe 旁、直传/分片/下载/Range、单实例检测 | 全部通过 |
-| Electron 独立桌面软件 1.0.3（安装版实测，`tests/electron_probe.mjs`） | 静默升级安装；桌面「啾快传」与开始菜单快捷方式指向独立应用；窗口标题「啾快传 · 局域网不限速快传」、UA 含 Electron；内置 `jiufast-core.exe` 无可见控制台窗口；页脚「开发者声明：本软件由广西啾啾科技团队开发。」；`#mediaInput`、`accept="image/*,video/*"`、`multiple` 均为真；点击「扫码连接」同步出现 SVG（DOM ≤0.5 ms、无 spinner，首帧均值随运行环境约 8–43 ms）；`/api/info` 中位约 1 ms；真实局域网新手机 hello 上线后二维码弹窗自动关闭并提示；关闭窗口后后端退出；卸载项仅保留「啾快传 1.0.3 / 广西啾啾科技团队」 | 全部通过 |
-| Electron NSIS 安装包 `啾快传-Setup-1.0.3.exe` | 当前用户安装到 `%LOCALAPPDATA%\Programs\jiukuaichuan-desktop`，生成桌面与开始菜单快捷方式，写入发布者、版本与卸载项，旧版 1.0.1 条目已清理 | 通过 |
+| `tests/test_exe.py` | 便携版 exe：版本信息（啾快传 / 广西啾啾科技团队 / 1.0.4）、嵌入页面、默认收件目录位于 exe 旁、直传/分片/下载/Range、单实例检测 | 全部通过 |
+| Electron 独立桌面软件 1.0.4（安装版实测，`tests/electron_probe.mjs`） | 静默升级安装；桌面「啾快传」与开始菜单快捷方式指向独立应用；窗口标题「啾快传 · 局域网不限速快传」、UA 含 Electron；内置 `jiufast-core.exe` 无可见控制台窗口；页脚「开发者声明：本软件由广西啾啾科技团队开发。」；`#mediaInput`、`accept="image/*,video/*"`、`multiple` 均为真；点击「扫码连接」同步出现 SVG（DOM ≤0.5 ms、无 spinner，首帧均值随运行环境约 8–43 ms）；`/api/info` 中位约 1 ms；真实局域网新手机 hello 上线后二维码弹窗自动关闭并提示；关闭窗口后后端退出；设置弹窗中浅色 / 深色主题即时切换且刷新后保持、设置内与顶栏「联系作者」均加载 888×1128 二维码原图；卸载项仅保留「啾快传 1.0.4 / 广西啾啾科技团队」 | 全部通过 |
+| Electron NSIS 安装包 `啾快传-Setup-1.0.4.exe` | 当前用户安装到 `%LOCALAPPDATA%\Programs\jiukuaichuan-desktop`，生成桌面与开始菜单快捷方式，写入发布者、版本与卸载项，旧版 1.0.1 条目已清理 | 通过 |
 | `tests/bench.py` | 1 GiB 上传/下载吞吐与 SHA-256 | 见上表 |
 
 **兼容性说明**：浏览器端只使用标准 Web API（XHR、EventSource、Fetch、Web Audio、File API 等），不引用任何外部 CDN、字体或脚本，界面全部内嵌；已通过 Chromium 内核的桌面与 iPhone 视口/UA 自动化验证。本机环境没有实体 iPhone / Android 真机，**未做真机实测**；如某个具体机型或旧系统版本遇到问题，请描述手机型号、系统版本和浏览器版本。
@@ -206,7 +208,7 @@ jiukuaichuan/
 └─ tests/                 # 可复现的自动化测试与基准
 ```
 
-完整安装包输出在工作区根目录：`..\啾快传-Setup-1.0.3.exe`。
+完整安装包输出在工作区根目录：`..\啾快传-Setup-1.0.4.exe`。
 
 ### 重新打包 exe
 
@@ -227,7 +229,7 @@ python -m PyInstaller --noconfirm --clean --onefile --console --name 啾快传 `
   'E:\deepseek工作区\code\jiulink-desktop\node_modules\electron-builder\out\cli\cli.js' --win nsis --x64 --publish never
 ```
 
-产物在 `desktop\release\啾快传-Setup-1.0.3.exe` 与 `desktop\release\win-unpacked\`。在 DSH 终端环境里启动 Electron 测试时先清掉环境变量 `ELECTRON_RUN_AS_NODE`，从桌面快捷方式或资源管理器启动不受影响。
+产物在 `desktop\release\啾快传-Setup-1.0.4.exe` 与 `desktop\release\win-unpacked\`。在 DSH 终端环境里启动 Electron 测试时先清掉环境变量 `ELECTRON_RUN_AS_NODE`，从桌面快捷方式或资源管理器启动不受影响。
 
 > 源码仓库通过 `.gitignore` 排除 `desktop/backend/`、`desktop/release/`、便携版 `啾快传.exe` 与旧版 `installer/` 产物；这些二进制由上面的构建步骤生成，正式安装包作为 GitHub Release 附件发布（仓库内只提交源码、测试、文档与截图）。
 

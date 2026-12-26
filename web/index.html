@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#eef3fb">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('jiufast.theme')==='dark'?'dark':'light';}catch(e){document.documentElement.dataset.theme='light';}</script>
 <title>啾快传 · 局域网不限速快传</title>
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
@@ -302,6 +303,7 @@ svg.i{width:20px;height:20px;flex:none;display:block}
 #footSave{color:var(--faint);overflow-wrap:anywhere;word-break:break-all}
 .foot-right{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px 14px}
 .dev-note{color:#536785;font-weight:600}
+.contact-link{color:var(--brand-ink);font-weight:700;flex:none;white-space:nowrap}
 .self-name{color:var(--muted);flex:none;white-space:nowrap}
 .self-name span{color:var(--ink-2);font-weight:700}
 
@@ -333,6 +335,11 @@ svg.i{width:20px;height:20px;flex:none;display:block}
 .qr-url code{flex:1;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:12px;color:var(--ink-2);overflow-wrap:anywhere;word-break:break-all;line-height:1.55}
 .qr-copy{appearance:none;flex:none;border:1px solid var(--line-strong);background:#fff;border-radius:9px;padding:6px 11px;font-size:12px;font-weight:700;color:var(--ink-2);min-height:32px}
 .qr-copy:hover{border-color:#b5c6f2;color:var(--brand-ink)}
+.contact-modal{max-width:392px;text-align:center}
+.contact-modal h3{padding-right:0;margin-bottom:5px}
+.contact-card{max-width:304px;margin:15px auto 10px;padding:7px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 30px -18px rgba(30,64,175,.35)}
+.contact-card img{display:block;width:100%;height:auto;border-radius:12px;user-select:none;-webkit-user-drag:none}
+.contact-foot{font-size:12px;color:var(--muted);margin-top:6px}
 .qr-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
 .chip{appearance:none;border:1px solid var(--line-strong);background:#fff;color:var(--ink-2);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .chip:hover{border-color:#b5c6f2}
@@ -446,6 +453,125 @@ svg.i{width:20px;height:20px;flex:none;display:block}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 }
+
+/* ---------- 设置：外观主题 + 开发者 ---------- */
+.settings-modal{max-width:440px;text-align:left}
+.settings-modal h3{padding-right:0;margin-bottom:4px}
+.settings-block{margin-top:16px}
+.settings-label{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.theme-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.theme-option{display:flex;align-items:center;gap:10px;padding:10px 11px;border:1.5px solid var(--line-strong);border-radius:14px;background:var(--soft);color:var(--ink);text-align:left;font-family:inherit;transition:border-color .15s,box-shadow .15s,transform .15s,background .15s}
+.theme-option:hover{border-color:var(--brand);transform:translateY(-1px)}
+.theme-option.is-on{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 3px rgba(62,99,255,.13)}
+.theme-option-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.theme-option-text b{font-size:13.5px;font-weight:800;color:var(--ink)}
+.theme-option-text small{font-size:11px;color:var(--muted);line-height:1.4}
+.theme-option.is-on .theme-option-text b{color:var(--brand-ink)}
+.theme-preview{position:relative;flex:0 0 58px;width:58px;height:40px;border-radius:9px;border:1px solid rgba(0,0,0,.14);overflow:hidden;display:block}
+.theme-preview.light{background:#f4f6fb}
+.theme-preview.dark{background:#11141b}
+.theme-preview-side{position:absolute;left:0;top:0;bottom:0;width:13px}
+.theme-preview.light .theme-preview-side{background:#fff;border-right:1px solid #e3e8f0}
+.theme-preview.dark .theme-preview-side{background:#1a1e27;border-right:1px solid #2a3140}
+.theme-preview-bar{position:absolute;left:18px;top:6px;height:6px;width:32px;border-radius:3px;background:#ff7a1a}
+.theme-preview-line{position:absolute;left:18px;top:17px;height:4px;width:33px;border-radius:2px}
+.theme-preview-line.short{top:26px;width:22px}
+.theme-preview.light .theme-preview-line{background:#cfd8e6}
+.theme-preview.dark .theme-preview-line{background:#3a4456}
+.settings-dev{margin-top:16px;padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:var(--soft);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dev-label{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--muted)}
+.dev-name{font-size:14px;font-weight:800;color:var(--ink);margin-top:2px}
+.settings-modal .contact-foot{margin-top:12px;font-size:11.5px;color:var(--muted);text-align:center}
+.settings-modal .btn-soft{min-height:36px;padding:8px 13px;font-size:12.5px}
+
+/* ---------- 深色主题（设置 → 界面外观 → 深色） ---------- */
+:root[data-theme="dark"]{
+  --ink:#e9eefb; --ink-2:#c3cde3; --muted:#93a1bb; --faint:#71809b;
+  --line:rgba(151,169,204,.17); --line-strong:rgba(151,169,204,.3); --card:#141b2c; --soft:#1a2338;
+  --brand:#7c96ff; --brand-2:#a58bff; --brand-ink:#b8c8ff; --brand-soft:rgba(124,150,255,.16);
+  --green:#34d399; --green-soft:rgba(52,211,153,.14); --red:#ff7a7f; --red-soft:rgba(239,68,68,.14);
+  --amber:#fbbf24; --amber-soft:rgba(245,158,11,.14);
+  --shadow:0 1px 2px rgba(0,0,0,.35), 0 18px 42px -18px rgba(0,0,0,.65);
+  color-scheme:dark;
+}
+:root[data-theme="dark"] body{background:#0a0f1c}
+:root[data-theme="dark"] body::before{
+  background:
+    radial-gradient(960px 560px at 6% -10%, rgba(62,99,255,.3), transparent 62%),
+    radial-gradient(820px 520px at 98% 0%, rgba(124,92,255,.24), transparent 60%),
+    radial-gradient(760px 560px at 55% 112%, rgba(56,189,248,.14), transparent 62%),
+    linear-gradient(180deg,#0b1120 0%,#0a0f1c 100%);
+}
+:root[data-theme="dark"] body::after{opacity:.32;background-image:radial-gradient(rgba(148,163,184,.22) 1px,transparent 1.2px)}
+:root[data-theme="dark"] .conn{border-color:var(--line-strong);background:rgba(20,27,44,.82);color:var(--ink-2)}
+:root[data-theme="dark"] .conn:hover{border-color:#7e96ed;box-shadow:0 6px 16px -10px rgba(0,0,0,.6)}
+:root[data-theme="dark"] .conn.off{border-color:rgba(255,122,127,.4);background:rgba(239,68,68,.12)}
+:root[data-theme="dark"] .btn-ghost{color:var(--ink-2);border-color:var(--line-strong);background:rgba(20,27,44,.8)}
+:root[data-theme="dark"] .btn-ghost:hover{border-color:#738be6;color:#dbe4ff;background:#1a2338}
+:root[data-theme="dark"] .btn-soft{color:#c7d4ff;border-color:rgba(124,150,255,.35);background:linear-gradient(180deg,#1d2848,#17213b);box-shadow:0 4px 14px -8px rgba(0,0,0,.5)}
+:root[data-theme="dark"] .btn-soft:hover:not(:disabled){background:#233155;border-color:rgba(124,150,255,.55)}
+:root[data-theme="dark"] .spinner{border-color:rgba(151,169,204,.28);border-top-color:var(--brand)}
+:root[data-theme="dark"] .spinner.dark{border-color:rgba(151,169,204,.28);border-top-color:var(--brand)}
+:root[data-theme="dark"] .hero-tag{color:#b3c2ff;background:rgba(102,126,255,.15);border-color:rgba(124,150,255,.3)}
+:root[data-theme="dark"] .hero h1 em{background:linear-gradient(100deg,#8aa2ff 5%,#b39bff 55%,#ff8fc7 105%);-webkit-background-clip:text;background-clip:text}
+:root[data-theme="dark"] .title-ic{color:#b7c7ff;background:linear-gradient(135deg,rgba(62,99,255,.24),rgba(139,92,246,.22))}
+:root[data-theme="dark"] .title-ic.teal{color:#5eead4;background:linear-gradient(135deg,rgba(20,184,166,.22),rgba(59,130,246,.2))}
+:root[data-theme="dark"] .device{background:var(--soft);border-color:var(--line)}
+:root[data-theme="dark"] .device:hover{transform:translateY(-1px);border-color:#6079d8;box-shadow:0 8px 18px -12px rgba(0,0,0,.7)}
+:root[data-theme="dark"] .device.selected{border-color:var(--brand);background:linear-gradient(135deg,rgba(62,99,255,.24) 0%,rgba(124,92,255,.22) 100%);box-shadow:0 0 0 3.5px rgba(124,150,255,.12),0 10px 20px -14px rgba(0,0,0,.6)}
+:root[data-theme="dark"] .dev-ava{background:linear-gradient(135deg,rgba(62,99,255,.28),rgba(124,92,255,.24));color:#b2c2ff}
+:root[data-theme="dark"] .device.kind-phone .dev-ava{background:linear-gradient(135deg,rgba(59,130,246,.26),rgba(124,92,255,.24));color:#a4c6ff}
+:root[data-theme="dark"] .device.kind-tablet .dev-ava{background:linear-gradient(135deg,rgba(13,148,136,.26),rgba(59,130,246,.22));color:#7fe8dd}
+:root[data-theme="dark"] .device.host .dev-ava{background:linear-gradient(135deg,rgba(16,185,129,.24),rgba(59,130,246,.22));color:#86efc5}
+:root[data-theme="dark"] .tag{color:#9dcfff;background:rgba(59,130,246,.2)}
+:root[data-theme="dark"] .dev-check{border-color:var(--line-strong)}
+:root[data-theme="dark"] .dev-empty{border-color:var(--line-strong);background:var(--soft);color:var(--muted)}
+:root[data-theme="dark"] .dev-empty [data-icon],:root[data-theme="dark"] .dev-empty svg{color:#7f93b8}
+:root[data-theme="dark"] .dropzone{border-color:rgba(124,150,255,.36);background:linear-gradient(180deg,#151e34 0%,#11192b 100%)}
+:root[data-theme="dark"] .dropzone:hover,:root[data-theme="dark"] .dropzone.drag{border-color:var(--brand);background:linear-gradient(180deg,#192441,#131c31);box-shadow:inset 0 0 0 1px rgba(124,150,255,.12)}
+:root[data-theme="dark"] .pick-btn{border-color:var(--line-strong);background:var(--card);color:var(--ink-2);box-shadow:0 2px 4px rgba(0,0,0,.25)}
+:root[data-theme="dark"] .pick-btn:hover{border-color:#738be6;color:#dbe4ff;box-shadow:0 8px 16px -10px rgba(0,0,0,.7)}
+:root[data-theme="dark"] .pick-btn.primary{color:#fff;border-color:transparent;background:linear-gradient(135deg,#4f70ff,#7460ff)}
+:root[data-theme="dark"] .qitem{background:var(--soft);border-color:var(--line)}
+:root[data-theme="dark"] .qbar{background:rgba(148,163,184,.18)}
+:root[data-theme="dark"] .qitem.error{border-color:rgba(255,122,127,.35);background:rgba(239,68,68,.08)}
+:root[data-theme="dark"] .qitem.error .q-sub,:root[data-theme="dark"] .qitem.error .q-text,:root[data-theme="dark"] .qitem.error .q-pct{color:#ff9b9f}
+:root[data-theme="dark"] .q-x{color:#8b9ab5}
+:root[data-theme="dark"] .q-x:hover{background:rgba(148,163,184,.14);color:#e2e8f0}
+:root[data-theme="dark"] #textInput{background:var(--soft);border-color:var(--line);color:var(--ink)}
+:root[data-theme="dark"] #textInput::placeholder{color:var(--faint)}
+:root[data-theme="dark"] #textInput:focus{border-color:#7e96ed;background:#1a2338;box-shadow:0 0 0 4px rgba(124,150,255,.14)}
+:root[data-theme="dark"] .inbox-empty{border-color:var(--line-strong);background:linear-gradient(180deg,var(--soft),rgba(20,27,44,.6));color:var(--muted)}
+:root[data-theme="dark"] .empty-ico{color:#a9bcff;background:linear-gradient(135deg,rgba(62,99,255,.24),rgba(124,92,255,.22))}
+:root[data-theme="dark"] .item{background:var(--soft);border-color:var(--line)}
+:root[data-theme="dark"] .mini-tag{color:#9dcfff;background:rgba(59,130,246,.2)}
+:root[data-theme="dark"] .mini-tag.lossless{color:#6ee7b7;background:rgba(16,185,129,.16)}
+:root[data-theme="dark"] .act{border-color:var(--line-strong);background:var(--card);color:var(--ink-2)}
+:root[data-theme="dark"] .act:hover{border-color:#738be6;color:#dbe4ff;background:#1f2a45}
+:root[data-theme="dark"] .foot-left [data-icon]{color:#7f92b5}
+:root[data-theme="dark"] .dev-note{color:#a9b8d3}
+:root[data-theme="dark"] .modal{background:#141b2c;color:var(--ink);box-shadow:0 34px 90px -22px rgba(0,0,0,.78),0 0 0 1px rgba(255,255,255,.08) inset}
+:root[data-theme="dark"] .modal h3{color:var(--ink)}
+:root[data-theme="dark"] .modal p{color:var(--muted)}
+:root[data-theme="dark"] .modal-close{background:rgba(148,163,184,.12);color:#a9b8d3}
+:root[data-theme="dark"] .modal-close:hover{background:rgba(148,163,184,.22);color:#fff}
+:root[data-theme="dark"] .qr-wrap{background:#fff;border-color:var(--line);box-shadow:0 14px 30px -18px rgba(0,0,0,.65)}
+:root[data-theme="dark"] .qr-warn{color:#f6c177;border-color:rgba(245,158,11,.3)}
+:root[data-theme="dark"] .qr-url{background:var(--soft);border-color:var(--line)}
+:root[data-theme="dark"] .qr-copy{background:var(--soft);border-color:var(--line-strong);color:var(--ink-2)}
+:root[data-theme="dark"] .qr-copy:hover{border-color:#738be6;color:#dbe4ff;background:#1f2a45}
+:root[data-theme="dark"] .chip{background:var(--soft);border-color:var(--line-strong);color:var(--ink-2)}
+:root[data-theme="dark"] .chip:hover{border-color:#738be6;color:#dbe4ff}
+:root[data-theme="dark"] .field{background:var(--soft);border-color:var(--line-strong);color:var(--ink)}
+:root[data-theme="dark"] .field:focus{background:#1a2338;border-color:#7e96ed;box-shadow:0 0 0 4px rgba(124,150,255,.14)}
+:root[data-theme="dark"] .contact-card{background:#fff;border-color:rgba(255,255,255,.2);box-shadow:0 14px 30px -18px rgba(0,0,0,.65)}
+:root[data-theme="dark"] .contact-card img{background:#fff}
+:root[data-theme="dark"] .theme-option{border-color:var(--line-strong);background:var(--soft);color:var(--ink)}
+:root[data-theme="dark"] .theme-option:hover{border-color:var(--brand)}
+:root[data-theme="dark"] .theme-option.is-on{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 3px rgba(124,150,255,.16)}
+:root[data-theme="dark"] .theme-option.is-on .theme-option-text b{color:#dbe4ff}
+:root[data-theme="dark"] .settings-dev{border-color:var(--line);background:var(--soft)}
+
 </style>
 </head>
 <body>
@@ -459,6 +585,8 @@ svg.i{width:20px;height:20px;flex:none;display:block}
   </div>
   <div class="topbar-right">
     <button class="conn" id="connBtn" type="button" title="实时连接状态，点此重连"><span class="dot"></span><span id="connText">连接中…</span></button>
+    <button class="btn btn-ghost only-desktop" id="settingsOpen" type="button" title="外观主题与开发者信息"><span data-icon="gear"></span><span>设置</span></button>
+    <button class="btn btn-ghost only-desktop" id="contactOpen" type="button" title="微信扫码联系作者"><span data-icon="chat"></span><span>联系作者</span></button>
     <button class="btn btn-ghost" id="qrOpen" type="button"><span data-icon="qr"></span><span>扫码连接</span></button>
   </div>
 </header>
@@ -528,6 +656,8 @@ svg.i{width:20px;height:20px;flex:none;display:block}
     <div class="foot-left"><span data-icon="lock"></span><span>文件只在你自己的局域网里传输，无需外网、无云端中转。</span><span id="footSave"></span></div>
     <div class="foot-right">
       <span class="dev-note">开发者声明：本软件由广西啾啾科技团队开发。</span>
+      <button class="btn-link contact-link" id="settingsLink" type="button">外观设置</button>
+      <button class="btn-link contact-link" id="contactLink" type="button">联系作者</button>
       <button class="btn-link self-name" id="renameBtn" type="button" title="修改本机在其它设备上显示的名称">本机：<span id="selfName">…</span> · 改名</button>
     </div>
   </footer>
@@ -545,6 +675,44 @@ svg.i{width:20px;height:20px;flex:none;display:block}
     <div class="qr-chips" id="qrChips"></div>
     <div class="qr-tip" id="qrPinNote" style="display:none"><span data-icon="lock"></span>链接中已包含本次访问口令，扫码后自动填入。</div>
     <div class="qr-tip">手机打不开？确认电脑防火墙允许了本程序（专用网络），然后<button class="btn-link" id="qrRefresh" type="button">刷新地址</button></div>
+  </div>
+</div>
+
+<!-- 联系作者 -->
+<div class="overlay" id="contactModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+  <div class="modal contact-modal">
+    <button class="modal-close" id="contactClose" type="button" aria-label="关闭"><span data-icon="x"></span></button>
+    <h3 id="contactTitle">联系作者</h3>
+    <p>微信扫码添加作者为朋友，反馈建议、问题咨询、合作交流都欢迎。</p>
+    <div class="contact-card"><img id="contactImg" src="/contact-author.jpg" alt="作者微信二维码，微信扫码添加好友" draggable="false"></div>
+    <div class="contact-foot">广西啾啾科技团队 · 开发者微信</div>
+  </div>
+</div>
+
+<!-- 设置：外观主题 + 开发者信息 -->
+<div class="overlay" id="settingsModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal settings-modal">
+    <button class="modal-close" id="settingsClose" type="button" aria-label="关闭"><span data-icon="x"></span></button>
+    <h3 id="settingsTitle">设置</h3>
+    <p>外观主题与开发者信息</p>
+    <div class="settings-block">
+      <div class="settings-label">界面外观</div>
+      <div class="theme-picker" role="radiogroup" aria-label="界面主题">
+        <button class="theme-option" type="button" role="radio" aria-checked="false" data-theme-choice="light">
+          <span class="theme-preview light" aria-hidden="true"><i class="theme-preview-side"></i><i class="theme-preview-bar"></i><i class="theme-preview-line"></i><i class="theme-preview-line short"></i></span>
+          <span class="theme-option-text"><b>浅色</b><small>明亮清爽，白天使用</small></span>
+        </button>
+        <button class="theme-option" type="button" role="radio" aria-checked="false" data-theme-choice="dark">
+          <span class="theme-preview dark" aria-hidden="true"><i class="theme-preview-side"></i><i class="theme-preview-bar"></i><i class="theme-preview-line"></i><i class="theme-preview-line short"></i></span>
+          <span class="theme-option-text"><b>深色</b><small>深蓝护眼，夜间使用</small></span>
+        </button>
+      </div>
+    </div>
+    <div class="settings-dev">
+      <div><div class="dev-label">开发者</div><div class="dev-name">广西啾啾科技团队</div></div>
+      <button class="btn btn-soft" id="settingsContact" type="button">联系作者</button>
+    </div>
+    <div class="contact-foot">选择主题后立即生效，下次打开继续沿用。</div>
   </div>
 </div>
 
@@ -590,6 +758,7 @@ const ICON = {
   eye: S('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>'),
   folderopen: S('<path d="M3.5 18.5V5.8a2 2 0 0 1 2-2h4.4l2 2.4h6.6a2 2 0 0 1 2 2v1.6"/><path d="M3.5 18.5 6.2 11.4h15.3l-2.7 7.1Z"/>'),
   chat: S('<path d="M20.5 11.5a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1.4-4.5A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8.5 10.5h7M8.5 13.8h4.5"/>'),
+  gear: S('<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.09A1.7 1.7 0 0 0 9 19.36a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.64 15 1.7 1.7 0 0 0 3.08 14H3v-4h.08A1.7 1.7 0 0 0 4.64 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.64a1.7 1.7 0 0 0 1.03-1.56V3h4v.08A1.7 1.7 0 0 0 15 4.64a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.36 9a1.7 1.7 0 0 0 1.56 1.03H21v4h-.08A1.7 1.7 0 0 0 19.4 15Z"/>'),
   wifi: S('<path d="M2.5 9a15 15 0 0 1 19 0M5.6 12.3a10.4 10.4 0 0 1 12.8 0M8.8 15.5a5.4 5.4 0 0 1 6.4 0M12 19h.01"/>'),
   lock: S('<rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.2"/>')
 };
@@ -1916,12 +2085,68 @@ $('qrClose').addEventListener('click', closeQr);
 $('qrModal').addEventListener('click', function(e){ if (e.target === $('qrModal')) closeQr(); });
 $('qrCopy').addEventListener('click', function(){ const t = $('qrUrlCode').textContent; if (t && t !== '—') copyText(t); });
 $('qrRefresh').addEventListener('click', function(){ refreshQrInfo(true); });
+function openContact(){
+  $('contactModal').classList.add('show');
+  $('contactModal').setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+}
+function closeContact(){
+  $('contactModal').classList.remove('show');
+  $('contactModal').setAttribute('aria-hidden', 'true');
+  if (!$('settingsModal').classList.contains('show') && !$('qrModal').classList.contains('show') && !$('pinModal').classList.contains('show')) document.body.classList.remove('modal-open');
+}
+$('contactOpen').addEventListener('click', openContact);
+$('contactLink').addEventListener('click', openContact);
+$('contactClose').addEventListener('click', closeContact);
+$('contactModal').addEventListener('click', function(e){ if (e.target === $('contactModal')) closeContact(); });
+/* ---------- 设置：浅色 / 深色主题 ---------- */
+const THEME_KEY = 'jiufast.theme';
+function currentTheme(){ return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'; }
+function applyTheme(theme, persist){
+  const t = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = t;
+  if (persist !== false) { try { localStorage.setItem(THEME_KEY, t); } catch (e) {} }
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', t === 'dark' ? '#0a0f1c' : '#eef3fb');
+  const opts = document.querySelectorAll('[data-theme-choice]');
+  for (let i = 0; i < opts.length; i++) {
+    const on = opts[i].getAttribute('data-theme-choice') === t;
+    opts[i].classList.toggle('is-on', on);
+    opts[i].setAttribute('aria-checked', on ? 'true' : 'false');
+  }
+}
+function openSettings(){
+  applyTheme(currentTheme(), false);
+  $('settingsModal').classList.add('show');
+  $('settingsModal').setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+}
+function closeSettings(){
+  $('settingsModal').classList.remove('show');
+  $('settingsModal').setAttribute('aria-hidden', 'true');
+  if (!$('contactModal').classList.contains('show') && !$('qrModal').classList.contains('show') && !$('pinModal').classList.contains('show')) document.body.classList.remove('modal-open');
+}
+$('settingsOpen').addEventListener('click', openSettings);
+$('settingsLink').addEventListener('click', openSettings);
+$('settingsClose').addEventListener('click', closeSettings);
+$('settingsModal').addEventListener('click', function(e){ if (e.target === $('settingsModal')) closeSettings(); });
+$('settingsContact').addEventListener('click', function(){ closeSettings(); openContact(); });
+const themeChoices = document.querySelectorAll('[data-theme-choice]');
+for (let i = 0; i < themeChoices.length; i++) {
+  themeChoices[i].addEventListener('click', function(){
+    const t = this.getAttribute('data-theme-choice') === 'dark' ? 'dark' : 'light';
+    applyTheme(t);
+    toast('已切换为' + (t === 'dark' ? '深色' : '浅色') + '主题', 'ok');
+  });
+}
 $('pinSubmit').addEventListener('click', submitPin);
 $('pinCancel').addEventListener('click', function(){ closePin(null); });
 $('pinInput').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); submitPin(); } });
 document.addEventListener('keydown', function(e){
   if (e.key === 'Escape') {
-    if ($('qrModal').classList.contains('show')) closeQr();
+    if ($('settingsModal').classList.contains('show')) closeSettings();
+    else if ($('contactModal').classList.contains('show')) closeContact();
+    else if ($('qrModal').classList.contains('show')) closeQr();
     else if ($('pinModal').classList.contains('show')) closePin(null);
   }
 });
@@ -2000,6 +2225,7 @@ window.addEventListener('beforeunload', function(e){
   renderInbox();
   setConn('connecting');
   autoGrowText();
+  applyTheme(currentTheme(), false);
   boot();
 })();
 </script>

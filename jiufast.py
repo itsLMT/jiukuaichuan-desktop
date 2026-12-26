@@ -35,7 +35,7 @@ import webbrowser
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = "1.0.3"
+VERSION = "1.0.4"
 HOST_ID = "host"
 CHUNK_SIZE = 8 * 1024 * 1024          # 分片上传的分片大小：8 MB
 MAX_FILE_SIZE = 4 * 1024 ** 4          # 单文件上限 4 TiB（仅防御异常请求）
@@ -700,6 +700,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._serve_asset("favicon.ico", "image/x-icon")
         if path == "/icon.png":
             return self._serve_asset("icon.png", "image/png")
+        if path == "/contact-author.jpg":
+            return self._serve_asset("contact-author.jpg", "image/jpeg")
         if path == "/api/info":
             if self._qs_one(qs, "refresh", "0") in ("1", "true"):
                 # 仅在用户手动点“刷新地址”时同步重扫一次；普通打开弹窗走缓存

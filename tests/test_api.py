@@ -496,7 +496,7 @@ def test_pin():
 def test_cli():
     print("[CLI] --version / 端口占用处理")
     r = subprocess.run([sys.executable, os.path.join(PROJECT, "jiufast.py"), "--version"], capture_output=True, text=True, encoding="utf-8")
-    assert r.returncode == 0 and "JiuFast 1.0.3" in r.stdout
+    assert r.returncode == 0 and "JiuFast 1.0.4" in r.stdout
     inbox = os.path.join(TMP_ROOT, "inbox_cli")
     shutil.rmtree(inbox, ignore_errors=True)
     srv = Server(inbox)
